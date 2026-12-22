@@ -4,7 +4,7 @@ import {
   X, FileText, Menu, MapPin,
 } from 'lucide-react';
 import HydrowCaseStudy from './HydrowCaseStudy.jsx';
-import CareNexusCaseStudy from './CareNexusCaseStudy.jsx';
+// import CareNexusCaseStudy from './CareNexusCaseStudy.jsx'; // canAssist hidden
 import MaseCaseStudy from './MaseCaseStudy.jsx';
 import StylesClassic from './styles/StylesClassic.jsx';
 import StylesWarm from './styles/StylesWarm.jsx';
@@ -12,10 +12,10 @@ import StylesWarm from './styles/StylesWarm.jsx';
 /* ------------------------------------------------------------------ data --- */
 
 const stats = [
-  { value: '3', unit: '', label: 'Years of experience' },
-  { value: '3', unit: '', label: 'Projects' },
+  { value: '4', unit: '+', label: 'Years of experience' },
+  { value: '4', unit: '', label: 'Projects' },
   { value: '2', unit: '', label: 'Research experiences' },
-  { value: '3.86', unit: '', label: 'GPA · MS in CS' },
+  { value: '3.88', unit: '', label: 'GPA · MS in CS' },
 ];
 
 const experience = [
@@ -28,16 +28,16 @@ const experience = [
     stack: ['NestJS', 'PostgreSQL', 'Redis', 'Kubernetes'],
     lead: 'Designed and shipped the backend behind strength progress, gamification, content delivery, home-screen tiles and A/B experiments — 59 PRs across 7 product areas, every query profiled at production scale.',
     summary: [
-      'Kept every user-facing endpoint under 25 ms at production scale for several product features end-to-end — schema, APIs, tests, and rollout — including the strength-fitness app’s progress graphs.',
-      'Cut a real-time badge eligibility check from ~2,000 ms to near-zero and an event-loop-blocking graph computation to 0.7 ms by pushing data-heavy work into SQL with materialized views and Redis caching.',
+      'Built every API behind the strength Progress screens on Hydrow’s connected rowing and strength-training machines (movement stats, personal records, PR history), shipped to all members with every endpoint under 25 ms.',
+      'Cut the check that unlocks members’ real-time strength badges from 1,646 ms to near zero, and a progress-graph computation to 0.7 ms, by pushing data-heavy work into SQL with materialized views and Redis caching.',
       'Restored data correctness across ~123K historical records via a bounded, dry-run-verified backfill migration, and kept large-table reads scale-safe with cursor-based pagination.',
-      'Built an AI-assisted development workflow on Claude Code that automates the coding, testing, and self-review stages of the SDLC while keeping me in the loop for planning and final review, backed by a persistent knowledge base of accumulated review standards.',
+      'Built an AI-assisted development workflow on Claude Code that automates the coding, testing, and self-review stages, keeping the engineer in the loop for planning and final review, adopted by tech leads company-wide.',
       'Eliminated dead-end workout recommendations across all equipment and difficulty combinations by building a multi-pass SQL pipeline that relaxes constraints stepwise until it returns a viable workout.',
       'Reduced new-badge rollout from a coordinated frontend + backend change to backend-only across 21 badge types by shipping a schema-driven API that generates admin forms from validation schemas, plus 5+ real-time badge checkers.',
-      'Enabled per-segment content delivery without redeploys by designing a pluggable A/B framework with a master/leaf tile mechanism targeted on churn score and behavioral segment.',
+      'Enabled per-segment promotional content on members’ home screens without redeploys by designing a pluggable A/B framework that targets members by churn score and behavioral segment.',
     ],
     contrib: '/hydrow/contribution-graph.png',
-    contribAlt: 'GitHub profile — 160 contributions, 59 PRs, 56 merged',
+    contribAlt: 'GitHub profile — 160 contributions, 59 PRs, all merged',
     recommendations: [
       {
         quote:
@@ -49,6 +49,7 @@ const experience = [
       },
     ],
   },
+  /* canAssist × Northeastern (CareNexus) — hidden from the portfolio for now; uncomment to restore.
   {
     title: 'Product Engineer & Scrum Master',
     company: 'canAssist × Northeastern University',
@@ -74,6 +75,7 @@ const experience = [
       },
     ],
   },
+  */
   {
     title: 'Forward Deployed Engineer',
     company: 'Studio Graphene',
@@ -82,9 +84,9 @@ const experience = [
     stack: ['Node.js', 'TypeScript', 'AWS', 'PostgreSQL', 'Elasticsearch'],
     lead: 'Owned backend across multiple client products, mentored junior engineers, drove standups and releases, and collaborated within cross-functional delivery teams.',
     summary: [
-      'Boosted engineering velocity 23% by building a serverless analytics platform on AWS Lambda that pinpointed PR wait times, build failures, and blocked dependencies',
-      'Served 2M+ daily requests against a 500GB+ catalog by designing a Node.js/TypeScript REST backend with PostgreSQL partitioning/indexing and real-time cross-region inventory sync',
-      'Reduced response latency ~40% by moving ingestion and processing to event-driven microservices on AWS SQS',
+      'Served 2M+ daily requests against a 500GB+ catalog for This Is Beauty, a UK/US beauty marketplace, by designing a Node.js/TypeScript REST backend with PostgreSQL partitioning/indexing and real-time inventory sync.',
+      'Boosted engineering velocity 23% and cut cycle time 40% by building PULSE, Studio Graphene’s in-house delivery-intelligence platform that turns Jira and GitHub events into 11 KPIs via SQS FIFO microservices with DLQ retries.',
+      'Worked embedded with client teams on products such as This Is Beauty, turning requirements into proofs of concept and presenting trade-offs so PMs and clients could choose a direction.',
     ],
     recommendations: [
       {
@@ -132,7 +134,7 @@ const experience = [
 ];
 
 const featuredProject = {
-  name: 'Huddle — Multiplayer AI Agents',
+  name: 'Huddle — Multiplayer AI Agent Workspace',
   tech: 'TypeScript · NestJS · React · Yjs · Socket.IO · PostgreSQL · AI SDK',
   description:
     'Google Docs for agent sessions. A team and an AI agent research and co-write a live CRDT document — teammates watch it work, edit alongside it, steer it mid-run, approve its important moves, and hand off with an AI-drafted briefing.',
@@ -162,15 +164,23 @@ const projects = [
     stat: '51', statLabel: 'stars', stat2: '11', stat2Label: 'forks',
     link: 'https://github.com/manas-aggrawal/nestjs-boilerplate',
   },
+  {
+    name: 'CampusPlate — Student Food-Sharing App',
+    tech: 'MySQL 8 · NestJS · TypeScript · Expo React Native · React · Docker',
+    description:
+      'Co-built (2-person team, DBMS course) an app where students give away food they won’t eat to other students — allergen labels, pickup points and one-time handover codes. Business rules live in the database: claim approval locks the listing row and re-checks capacity, and scheduled MySQL events mark no-shows and expire stale claims.',
+    stat: '17', statLabel: 'tables', stat2: '74', stat2Label: 'stored procedures',
+    plus: false,
+  },
 ];
 
 const research = [
   {
     title: 'MASE — Multi-Agent Software Engineering',
     role: 'Graduate Researcher · Research Capstone',
-    institution: 'Northeastern University · care-api',
-    period: '2026 – Present',
-    status: 'Ongoing',
+    institution: 'Northeastern University',
+    period: 'May 2026 – Aug 2026',
+    status: 'Completed',
     description:
       'A controlled, model-matched study (Claude Opus 4.8) comparing a single generalist LLM coding agent against a two-agent loop — a Coder paired with a dedicated NFR-Enforcement reviewer — across ten real issues on a production NestJS backend. The in-loop review halves genuine defects and removes the high-severity data-loss migrations the single agent ships. The headline result is methodological: the obvious metric (raw reviewer-comment count) fails in both directions, so trustworthy evaluation needs severity weighting, a validity filter, and a functional-correctness cross-check.',
     caseStudy: 'mase',
@@ -192,13 +202,13 @@ const education = [
     school: 'Northeastern University',
     degree: 'Master of Science, Computer Science',
     period: 'Sep 2024 – Dec 2026',
-    status: 'Expected Dec 2026',
+    status: 'Completed Dec 2026',
     location: 'Boston, MA',
-    gpa: '3.86 / 4.0',
+    gpa: '3.88 / 4.0',
     coursework:
-      'Algorithms, Software Design Patterns, Principles of Programming Languages, Mobile App Development, Web Development',
+      'Algorithms, Database Management Systems, Programming Design Paradigm, Principles of Programming Languages, Mobile App Development, Web Development',
     roles: [
-      { title: 'Graduate Research', description: 'Researching multi-agent LLM architectures for end-to-end SDLC automation. Previously Research Apprentice on "Typed Conversational Interfaces" under Prof. Chris Martens (accepted at Plateau’26).' },
+      { title: 'Graduate Research', description: 'Ran a controlled study of single- vs two-agent LLM coding loops on a production NestJS backend; the in-loop reviewer agent halved genuine defects (6→3). Previously Research Apprentice on "Typed Conversational Interfaces" under Prof. Chris Martens (accepted at Plateau’26).' },
       { title: 'Graduate Teaching Assistant', description: 'TA for Fundamentals of Software Engineering (CS 4530) across 4 consecutive terms.' },
     ],
     transcriptFile: '/transcript-grad.pdf',
@@ -419,12 +429,12 @@ const Portfolio = () => {
                 <span className="rise" style={{ animationDelay: '.12s' }}>MANAS</span>
                 <span className="rise line-2" style={{ animationDelay: '.2s' }}>AGGRAWAL<span className="ast">✳</span></span>
               </h1>
-              <p className="kicker rise" style={{ animationDelay: '.22s' }}>Software Engineer · Boston, MA</p>
-              <p className="kicker rise" style={{ animationDelay: '.22s' }}>MSCS · Northeastern University (Dec'26)· Boston, MA</p>
+              <p className="kicker rise" style={{ animationDelay: '.22s' }}>Backend Software Engineer · Boston, MA</p>
+              <p className="kicker rise" style={{ animationDelay: '.22s' }}>MS in CS · Northeastern University · Dec 2026</p>
               <p className="hero-sub rise" style={{ animationDelay: '.3s' }}>
-                In the age of agentic AI, I've moved past just writing code — 
-                I focus on the engineering bits during planning and final reviewing stage while 
-                AI does the menial tasks for me like writing code, and writing/running tests.
+                I build backends that stay fast at production scale — 4+ years of APIs on
+                Postgres, Redis and AWS — and now LLM agent systems that keep humans in the loop
+                where it counts: planning the work and signing off on it.
               </p>
             </div>
             <div className="about-photo reveal">
@@ -579,21 +589,25 @@ const Portfolio = () => {
             </div>
           </div>
           <div className="grid-2">
-            {projects.map((p, idx) => (
-              <a key={idx} href={p.link} target="_blank" rel="noopener noreferrer" className="card project-card reveal">
+            {projects.map((p, idx) => {
+              const Card = p.link ? 'a' : 'div';
+              const linkProps = p.link ? { href: p.link, target: '_blank', rel: 'noopener noreferrer' } : {};
+              return (
+              <Card key={idx} {...linkProps} className="card project-card reveal">
                 <div className="card-top">
                   <span className="card-idx">0{idx + 2}</span>
-                  <ArrowUpRight className="w-6 h-6 arr" />
+                  {p.link && <ArrowUpRight className="w-6 h-6 arr" />}
                 </div>
                 <h3 className="card-title">{p.name}</h3>
                 <p className="mono-sm dim">{p.tech}</p>
                 <p className="card-desc">{p.description}</p>
                 <div className="project-stats">
-                  <div><span className="project-num">{p.stat}<span className="u">+</span></span><span className="project-lbl">{p.statLabel}</span></div>
+                  <div><span className="project-num">{p.stat}{p.plus !== false && <span className="u">+</span>}</span><span className="project-lbl">{p.statLabel}</span></div>
                   {p.stat2 && <div><span className="project-num">{p.stat2}</span><span className="project-lbl">{p.stat2Label}</span></div>}
                 </div>
-              </a>
-            ))}
+              </Card>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -716,7 +730,8 @@ const Portfolio = () => {
 
       {/* CASE STUDY DEEP-DIVES (full-screen overlays) */}
       {view === 'hydrow' && <HydrowCaseStudy target={caseTarget} onBack={() => setView('home')} />}
-      {view === 'carenexus' && <CareNexusCaseStudy target={caseTarget} onBack={() => setView('home')} />}
+      {/* canAssist hidden: */}
+      {/* {view === 'carenexus' && <CareNexusCaseStudy target={caseTarget} onBack={() => setView('home')} />} */}
       {view === 'mase' && <MaseCaseStudy target={caseTarget} onBack={() => setView('home')} />}
     </div>
   );
