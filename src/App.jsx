@@ -4,7 +4,7 @@ import {
   X, FileText, Menu, MapPin,
 } from 'lucide-react';
 import HydrowCaseStudy from './HydrowCaseStudy.jsx';
-import CareNexusCaseStudy from './CareNexusCaseStudy.jsx';
+// import CareNexusCaseStudy from './CareNexusCaseStudy.jsx'; // canAssist hidden
 import MaseCaseStudy from './MaseCaseStudy.jsx';
 import StylesClassic from './styles/StylesClassic.jsx';
 import StylesWarm from './styles/StylesWarm.jsx';
@@ -49,6 +49,7 @@ const experience = [
       },
     ],
   },
+  /* canAssist × Northeastern (CareNexus) — hidden from the portfolio for now; uncomment to restore.
   {
     title: 'Product Engineer & Scrum Master',
     company: 'canAssist × Northeastern University',
@@ -74,6 +75,7 @@ const experience = [
       },
     ],
   },
+  */
   {
     title: 'Forward Deployed Engineer',
     company: 'Studio Graphene',
@@ -728,7 +730,8 @@ const Portfolio = () => {
 
       {/* CASE STUDY DEEP-DIVES (full-screen overlays) */}
       {view === 'hydrow' && <HydrowCaseStudy target={caseTarget} onBack={() => setView('home')} />}
-      {view === 'carenexus' && <CareNexusCaseStudy target={caseTarget} onBack={() => setView('home')} />}
+      {/* canAssist hidden: */}
+      {/* {view === 'carenexus' && <CareNexusCaseStudy target={caseTarget} onBack={() => setView('home')} />} */}
       {view === 'mase' && <MaseCaseStudy target={caseTarget} onBack={() => setView('home')} />}
     </div>
   );
