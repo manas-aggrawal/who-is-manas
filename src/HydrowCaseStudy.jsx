@@ -22,7 +22,7 @@ const overview = {
 
 // VERIFIED headline + production-scale numbers (safe to display as-is).
 const scaleMetrics = [
-  { value: '59', unit: '', label: 'Pull requests · 56 merged' },
+  { value: '59', unit: '', label: 'Pull requests · all merged' },
   { value: '20', unit: '+', label: 'Production REST APIs' },
   { value: '6,500', unit: '+', label: 'Published workout videos' },
   { value: '360', unit: '+', label: 'Strength movements' },
@@ -175,7 +175,7 @@ const HydrowCaseStudy = ({ onBack, target = null }) => {
             src="/hydrow/contribution-graph.png"
             alt="GitHub profile — 160 contributions over the Hydrow internship"
             label="GitHub contribution graph — Jan–Aug 2026"
-            caption="59 PRs · 56 merged · ~6,000+ lines across 7 product areas"
+            caption="59 PRs · all merged · ~6,000+ lines across 7 product areas"
             aspect="1100 / 620"
           />
         </div>
