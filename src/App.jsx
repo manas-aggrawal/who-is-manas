@@ -178,9 +178,9 @@ const research = [
   {
     title: 'MASE — Multi-Agent Software Engineering',
     role: 'Graduate Researcher · Research Capstone',
-    institution: 'Northeastern University · care-api',
-    period: '2026 – Present',
-    status: 'Ongoing',
+    institution: 'Northeastern University',
+    period: 'May 2026 – Aug 2026',
+    status: 'Completed',
     description:
       'A controlled, model-matched study (Claude Opus 4.8) comparing a single generalist LLM coding agent against a two-agent loop — a Coder paired with a dedicated NFR-Enforcement reviewer — across ten real issues on a production NestJS backend. The in-loop review halves genuine defects and removes the high-severity data-loss migrations the single agent ships. The headline result is methodological: the obvious metric (raw reviewer-comment count) fails in both directions, so trustworthy evaluation needs severity weighting, a validity filter, and a functional-correctness cross-check.',
     caseStudy: 'mase',

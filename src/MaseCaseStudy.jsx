@@ -15,7 +15,7 @@ import CaseStudyStyles from './CaseStudyStyles.jsx';
 const overview = {
   role: 'Research design, measurement tooling & analysis — end-to-end',
   program: 'CS7980 Research Capstone · Northeastern University',
-  subject: 'Study codebase: care-api (NestJS + Prisma + PostGIS)',
+  subject: 'Study codebase: production NestJS backend (Prisma + PostGIS)',
   stack: ['Claude Opus 4.8', 'CodeRabbit', 'NestJS', 'Python', 'Bash', 'Git'],
 };
 
@@ -36,8 +36,8 @@ const BuiltList = ({ items }) => (
   </ul>
 );
 
-const STATUS_LABEL = { shipped: 'Shipped', dev: 'In Development', ongoing: 'Ongoing' };
-const Status = ({ s }) => <span className={`hs-status ${s === 'shipped' ? 'shipped' : 'dev'}`}>{STATUS_LABEL[s]}</span>;
+const STATUS_LABEL = { shipped: 'Shipped', dev: 'In Development', ongoing: 'Ongoing', completed: 'Completed' };
+const Status = ({ s }) => <span className={`hs-status ${s === 'shipped' || s === 'completed' ? 'shipped' : 'dev'}`}>{STATUS_LABEL[s]}</span>;
 
 /* =================================================================== page ===*/
 
@@ -106,7 +106,7 @@ const MaseCaseStudy = ({ onBack, target = null }) => {
             <span className="hs-dot">·</span>
             <span>{overview.subject}</span>
             <span className="hs-dot">·</span>
-            <Status s="ongoing" />
+            <Status s="completed" />
           </div>
           <p className="mono-sm dim reveal" style={{ marginTop: 10 }}>{overview.program}</p>
           <div className="tags reveal" style={{ marginTop: 18 }}>
@@ -121,7 +121,7 @@ const MaseCaseStudy = ({ onBack, target = null }) => {
           <div className="hs-feature-head reveal">
             <span className="hs-fnum">01</span>
             <span className="hs-pill flag"><GitCompareArrows className="w-3.5 h-3.5" /> Single vs. two-agent</span>
-            <Status s="ongoing" />
+            <Status s="completed" />
           </div>
           <h2 className="hs-h2 reveal">The experiment</h2>
           <p className="hs-oneliner reveal" style={{ maxWidth: 760 }}>
@@ -208,7 +208,7 @@ const MaseCaseStudy = ({ onBack, target = null }) => {
             <div>
               <span className="mono-label orange reveal">CodeRabbit — violations + severity</span>
               <BuiltList items={[
-                { k: 'Locked config', v: 'turns the care-api NFR conventions into machine-countable review comments; the inline-comment count on a PR is the violation count' },
+                { k: 'Locked config', v: 'turns the backend’s NFR conventions into machine-countable review comments; the inline-comment count on a PR is the violation count' },
                 { k: 'Path-specific rules', v: 'controllers, services, DTOs/schemas, auth, Prisma migrations — OpenAPI completeness, JWT guards, OTel spans, Zod validation, non-destructive migrations' },
                 { k: 'Mirrored standard', v: 'nfr_rules.md (internal reviewer) and .coderabbit.yaml (external judge) written once from the same locked rules, so the score measures whether the internal review reduces the external findings' },
               ]} />
@@ -382,9 +382,9 @@ const MaseCaseStudy = ({ onBack, target = null }) => {
           </div>
 
           <p className="hs-callout reveal">
-            <b>Research is ongoing.</b> Cross-repository replication — a mobile client and an admin console —
-            is team work in progress; the results here are the honest read across all ten backend issues, not
-            a final cross-repo claim.
+            <b>Study completed August 2026.</b> Cross-repository replication — a mobile client and an admin
+            console — was outside this study; the results here are the honest read across all ten backend
+            issues, not a cross-repo claim.
           </p>
         </div>
       </section>
