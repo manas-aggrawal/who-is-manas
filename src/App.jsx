@@ -432,9 +432,10 @@ const Portfolio = () => {
               <p className="kicker rise" style={{ animationDelay: '.22s' }}>Backend Software Engineer · Boston, MA</p>
               <p className="kicker rise" style={{ animationDelay: '.22s' }}>MS in CS · Northeastern University · Dec 2026</p>
               <p className="hero-sub rise" style={{ animationDelay: '.3s' }}>
-                I build backends that stay fast at production scale — 4+ years of APIs on
-                Postgres, Redis and AWS — and now LLM agent systems that keep humans in the loop
-                where it counts: planning the work and signing off on it.
+                Forward Deployed Backend Software Engineer with a passion for building 
+                scalable systems, optimizing performance, and leveraging AI to 
+                enhance software development. Experienced in Node.js, TypeScript, 
+                NestJS, SQL, NoSQL, cloud-native architectures and observability. 
               </p>
             </div>
             <div className="about-photo reveal">
